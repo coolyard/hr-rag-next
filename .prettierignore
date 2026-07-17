@@ -13,3 +13,4 @@ CHANGELOG.md
 # Large generated/imported files
 docs/
 knowledge/
+**/next-env.d.ts
