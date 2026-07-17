@@ -1,3 +1,5 @@
+'use client';
+
 import {
   type ChangeEvent,
   type FC,
@@ -9,8 +11,6 @@ import {
 } from 'react';
 
 import type { ConversationItem } from '@/hooks/useConversations';
-
-import styles from './Sidebar.module.css';
 
 interface SidebarProps {
   conversations: ConversationItem[];
@@ -35,8 +35,6 @@ export const Sidebar: FC<SidebarProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
-
-  // 每次 Sidebar 重新挂载时（切回 /chat）拉取对话列表
   const [editTitle, setEditTitle] = useState('');
   const [menuOpenId, setMenuOpenId] = useState<string | null>(null);
   const editRef = useRef<HTMLInputElement>(null);
@@ -48,7 +46,6 @@ export const Sidebar: FC<SidebarProps> = ({
     }
   }, [editingId]);
 
-  // 点击菜单外部时关闭菜单
   useEffect(() => {
     if (!menuOpenId) return;
     const handleClick = (e: MouseEvent) => {
@@ -104,13 +101,20 @@ export const Sidebar: FC<SidebarProps> = ({
   );
 
   return (
-    <div className={styles.sidebar} data-open={isOpen ? 'true' : undefined}>
-      <div className={styles.header}>
-        <button className={styles.newButton} onClick={onNew} type="button">
+    <div
+      className="w-72 bg-sidebar-bg border-r border-border-color flex flex-col shrink-0 overflow-hidden max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:shadow-lg"
+      data-open={isOpen ? 'true' : undefined}
+    >
+      <div className="p-3 flex flex-col gap-2 border-b border-border-color">
+        <button
+          className="w-full py-2 px-3 rounded bg-accent text-white text-sm font-medium hover:bg-accent-hover border-none cursor-pointer"
+          onClick={onNew}
+          type="button"
+        >
           + 新建对话
         </button>
         <input
-          className={styles.searchInput}
+          className="w-full px-3 py-1.5 rounded border border-input-border bg-input-bg text-text-primary text-sm outline-none focus:border-accent"
           value={search}
           onChange={(e: ChangeEvent<HTMLInputElement>) => {
             setSearch(e.target.value);
@@ -119,16 +123,22 @@ export const Sidebar: FC<SidebarProps> = ({
         />
       </div>
 
-      <div className={styles.list}>
-        {isLoading && <p className={styles.emptyState}>加载中...</p>}
+      <div className="flex-1 overflow-y-auto">
+        {isLoading && (
+          <p className="text-center text-text-tertiary text-sm py-8">加载中...</p>
+        )}
         {!isLoading && filtered.length === 0 && (
-          <p className={styles.emptyState}>{search.length > 0 ? '无匹配结果' : '暂无对话'}</p>
+          <p className="text-center text-text-tertiary text-sm py-8">
+            {search.length > 0 ? '无匹配结果' : '暂无对话'}
+          </p>
         )}
         {filtered.map((conv) => (
           <div
             key={conv.id}
-            className={`${styles.conversationItem} ${
-              activeConvId === conv.id ? styles.conversationItemActive : ''
+              className={`relative flex items-center px-3 py-2.5 cursor-pointer text-sm border-b border-border-color/50 group ${
+                activeConvId === conv.id
+                  ? 'bg-accent/10 text-text-primary'
+                  : 'text-text-primary hover:bg-hover-bg'
             }`}
             onClick={() => {
               if (editingId !== conv.id) {
@@ -142,12 +152,11 @@ export const Sidebar: FC<SidebarProps> = ({
                 onSelect(conv.id);
               }
             }}
-            style={{ position: 'relative', zIndex: menuOpenId === conv.id ? 2 : 0 }}
           >
             {editingId === conv.id ? (
               <input
                 ref={editRef}
-                className={styles.convTitleEdit}
+                className="flex-1 px-2 py-1 rounded border border-input-border bg-input-bg text-text-primary text-sm outline-none focus:border-accent"
                 value={editTitle}
                 onChange={(e: ChangeEvent<HTMLInputElement>) => {
                   setEditTitle(e.target.value);
@@ -164,7 +173,7 @@ export const Sidebar: FC<SidebarProps> = ({
               />
             ) : (
               <span
-                className={styles.convTitle}
+                className="flex-1 truncate"
                 onDoubleClick={() => {
                   handleStartRename(conv.id, conv.title);
                 }}
@@ -173,7 +182,7 @@ export const Sidebar: FC<SidebarProps> = ({
               </span>
             )}
             <button
-              className={styles.moreButton}
+              className="ml-auto w-6 h-6 flex items-center justify-center rounded text-text-tertiary hover:bg-hover-bg opacity-0 group-hover:opacity-100 border-none cursor-pointer text-sm"
               onClick={(e) => {
                 e.stopPropagation();
                 setMenuOpenId(menuOpenId === conv.id ? null : conv.id);
@@ -183,29 +192,30 @@ export const Sidebar: FC<SidebarProps> = ({
               ⋯
             </button>
             {menuOpenId === conv.id && (
-              <div data-menu="true">
-                <div className={styles.menu}>
-                  <button
-                    className={styles.menuItem}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleStartRename(conv.id, conv.title);
-                    }}
-                    type="button"
-                  >
-                    重命名
-                  </button>
-                  <button
-                    className={`${styles.menuItem} ${styles.menuItemDanger}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDelete(conv.id);
-                    }}
-                    type="button"
-                  >
-                    删除
-                  </button>
-                </div>
+              <div
+                className="absolute right-2 top-[calc(100%+2px)] bg-card-bg border border-border-color rounded shadow-md z-50"
+                data-menu="true"
+              >
+                <button
+                  className="block w-full text-left px-4 py-2 text-sm text-text-primary hover:bg-hover-bg border-none bg-transparent cursor-pointer whitespace-nowrap min-w-[100px]"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleStartRename(conv.id, conv.title);
+                  }}
+                  type="button"
+                >
+                  重命名
+                </button>
+                <button
+                  className="block w-full text-left px-4 py-2 text-sm text-error hover:bg-hover-bg border-none bg-transparent cursor-pointer whitespace-nowrap"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleDelete(conv.id);
+                  }}
+                  type="button"
+                >
+                  删除
+                </button>
               </div>
             )}
           </div>

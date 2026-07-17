@@ -1,4 +1,4 @@
-import { type LLMConfig } from '@/llm/llm.config';
+import { type LLMConfig } from "../llm/llm.config";
 export declare class HealthController {
     private readonly llmConfig;
     private readonly logger;

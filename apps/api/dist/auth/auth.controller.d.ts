@@ -1,7 +1,7 @@
 import type { Request } from 'express';
-import type { LoginRequest, LoginResponse } from '@/auth/auth.interface';
-import { AuthService } from '@/auth/auth.service';
-import { UserProfileService } from '@/user-profile/user-profile.service';
+import type { LoginRequest, LoginResponse } from "./auth.interface";
+import { AuthService } from "./auth.service";
+import { UserProfileService } from "../user-profile/user-profile.service";
 export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);

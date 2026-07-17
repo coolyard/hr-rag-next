@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 
-import type { AuthContextType } from '@/context/auth-context';
-import { AuthContext } from '@/context/auth-context';
+import type { AuthContextType } from '@/lib/auth-context';
+import { AuthContext } from '@/lib/auth-context';
 
 export function useAuth(): AuthContextType {
   const ctx = useContext(AuthContext);

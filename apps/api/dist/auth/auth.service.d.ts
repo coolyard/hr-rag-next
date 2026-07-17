@@ -1,5 +1,5 @@
 import { JwtService } from '@nestjs/jwt';
-import type { LoginRequest, LoginResponse, User } from '@/auth/auth.interface';
+import type { LoginRequest, LoginResponse, User } from "./auth.interface";
 export declare class AuthService {
     private readonly jwtService;
     private readonly logger;

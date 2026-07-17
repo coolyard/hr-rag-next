@@ -1,4 +1,4 @@
-import type { SourceCitation } from '@/rag/rag.interface';
+import type { SourceCitation } from "../rag/rag.interface";
 export interface AskRequest {
     question: string;
     toolCallStart?: {

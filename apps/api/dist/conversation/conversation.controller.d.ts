@@ -1,5 +1,5 @@
 import type { Request } from 'express';
-import { ConversationStoreService } from '@/chat/conversation-store.service';
+import { ConversationStoreService } from "../chat/conversation-store.service";
 export declare class ConversationController {
     private readonly store;
     constructor(store: ConversationStoreService);

@@ -1,5 +1,5 @@
-import type { RAGSearchResult } from '@/rag/rag.interface';
-import type { SearchResult } from '@/vector/vector.interface';
+import type { RAGSearchResult } from "./rag.interface";
+import type { SearchResult } from "../vector/vector.interface";
 export declare const HR_KEYWORDS: string[];
 export declare class KeywordSearchService {
     private readonly logger;

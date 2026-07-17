@@ -1,4 +1,4 @@
-import type { DocumentMeta, SearchResult } from '@/vector/vector.interface';
+import type { DocumentMeta, SearchResult } from "../vector/vector.interface";
 export interface RAGSearchResult extends SearchResult {
     source: 'vector' | 'keyword';
     normalizedScore: number;

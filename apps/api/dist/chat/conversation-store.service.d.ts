@@ -1,5 +1,5 @@
-import type { Conversation, Message } from '@/chat/chat.interface';
-import { PrismaService } from '@/prisma/prisma.service';
+import type { Conversation, Message } from "./chat.interface";
+import { PrismaService } from "../prisma/prisma.service";
 export declare class ConversationStoreService {
     private readonly prisma;
     constructor(prisma: PrismaService);

@@ -1,6 +1,6 @@
-import type { LeaveRecord, MonthlyMealSubsidy, User, UserProfile } from '@/auth/auth.interface';
-import { AuthService } from '@/auth/auth.service';
-import type { IUserProfileService } from '@/user-profile/user-profile.interface';
+import type { LeaveRecord, MonthlyMealSubsidy, User, UserProfile } from "../auth/auth.interface";
+import { AuthService } from "../auth/auth.service";
+import type { IUserProfileService } from "./user-profile.interface";
 export declare class UserProfileService implements IUserProfileService {
     private readonly authService;
     private readonly logger;

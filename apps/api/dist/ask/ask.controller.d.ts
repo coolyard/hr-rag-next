@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
-import type { AskRequest } from '@/ask/ask.interface';
-import { ChatService } from '@/chat/chat.service';
-import { RAGService } from '@/rag/rag.service';
-import { ToolRegistryService } from '@/tool/tool-registry.service';
+import type { AskRequest } from "./ask.interface";
+import { ChatService } from "../chat/chat.service";
+import { RAGService } from "../rag/rag.service";
+import { ToolRegistryService } from "../tool/tool-registry.service";
 export declare class AskController {
     private readonly ragService;
     private readonly chatService;

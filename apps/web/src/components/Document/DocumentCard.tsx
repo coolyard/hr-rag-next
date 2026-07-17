@@ -1,7 +1,5 @@
 import { type FC, useCallback } from 'react';
 
-import styles from './DocumentCard.module.css';
-
 export interface HRDocument {
   id: string;
   filename: string;
@@ -27,40 +25,41 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
-  return `${String(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function categoryColor(doc: HRDocument) {
+  const mapping: Record<string, string> = {
+    annual_leave: 'annual',
+    reimbursement: 'reimburse',
+    welfare: 'benefits',
+  };
+  const key = mapping[doc.category] || doc.category;
+  return {
+    bg: `var(--category-${key}-bg)`,
+    text: `var(--category-${key}-text)`,
+  };
 }
 
 export const DocumentCard: FC<DocumentCardProps> = ({ document: doc, onClick }) => {
-  const handleClick = useCallback(() => {
-    onClick(doc.id);
-  }, [doc.id, onClick]);
+  const { bg, text } = categoryColor(doc);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === 'Enter') {
-        onClick(doc.id);
-      }
-    },
-    [doc.id, onClick],
-  );
-
-  const cssVarBg = `var(--category-${doc.category === 'annual_leave' ? 'annual' : doc.category === 'reimbursement' ? 'reimburse' : doc.category === 'welfare' ? 'benefits' : doc.category}-bg)`;
-  const cssVarText = `var(--category-${doc.category === 'annual_leave' ? 'annual' : doc.category === 'reimbursement' ? 'reimburse' : doc.category === 'welfare' ? 'benefits' : doc.category}-text)`;
+  const handleClick = useCallback(() => onClick(doc.id), [doc.id, onClick]);
 
   return (
     <div
-      className={styles.card}
-      style={{ background: cssVarBg, color: cssVarText }}
+      className="rounded-xl p-5 cursor-pointer flex flex-col gap-2 min-h-[120px] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-md focus:outline-2 focus:outline-accent focus:outline-offset-2"
+      style={{ background: bg, color: text }}
       onClick={handleClick}
-      onKeyDown={handleKeyDown}
       role="button"
       tabIndex={0}
+      onKeyDown={(e) => { if (e.key === 'Enter') onClick(doc.id); }}
     >
-      <span className={styles.badge} style={{ color: cssVarText }}>
+      <span className="text-xs font-semibold opacity-80 uppercase tracking-wide" style={{ color: text }}>
         {CATEGORY_LABELS[doc.category] || doc.categoryName}
       </span>
-      <h3 className={styles.title}>{doc.title}</h3>
-      <div className={styles.meta}>
+      <h3 className="text-base font-semibold m-0 leading-snug">{doc.title}</h3>
+      <div className="flex gap-4 text-xs opacity-70 mt-auto">
         <span>更新于 {formatDate(doc.updatedAt)}</span>
       </div>
     </div>

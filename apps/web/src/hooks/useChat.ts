@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 
-import { client } from '@/api/client';
+import { apiClient } from '@/lib/api-client';
 import { streamAsk } from '@/api/sse';
 import type { SourceCitation } from '@/api/sse';
 
@@ -287,8 +287,7 @@ export function useChat() {
 
   const loadConversation = useCallback(async (convId: string) => {
     try {
-      const res = await client.get(`/conversations/${convId}/messages`);
-      const msgs = Array.isArray(res.data) ? (res.data as Message[]) : [];
+      const msgs = await apiClient<Message[]>(`/conversations/${convId}/messages`);
       setMessages(
         msgs.map((m) => ({
           ...m,

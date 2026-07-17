@@ -1,4 +1,4 @@
-import type { ToolResult } from '@/rag/rag.interface';
+import type { ToolResult } from "../rag/rag.interface";
 import type { ToolDefinition } from './tool.interface';
 export declare class ToolRegistryService {
     private readonly tools;

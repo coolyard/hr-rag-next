@@ -1,4 +1,4 @@
-import { LLMService } from '@/llm/llm.service';
+import { LLMService } from "../llm/llm.service";
 export interface JudgeScores {
     accuracy: number;
     completeness: number;

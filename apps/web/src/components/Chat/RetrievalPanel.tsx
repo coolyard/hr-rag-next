@@ -3,8 +3,6 @@ import { createPortal } from 'react-dom';
 
 import type { Message } from '@/hooks/useChat';
 
-import styles from './RetrievalPanel.module.css';
-
 interface RetrievalPanelProps {
   message: Message;
   onClose: () => void;
@@ -15,11 +13,7 @@ export const RetrievalPanel: FC<RetrievalPanelProps> = ({ message, onClose }) =>
   const sources = message.sources ?? [];
 
   const handleKeyDown = useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    },
+    (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); },
     [onClose],
   );
 
@@ -34,76 +28,59 @@ export const RetrievalPanel: FC<RetrievalPanelProps> = ({ message, onClose }) =>
 
   const chartData = sources.map((s) => ({
     name: `《${s.documentTitle}》${s.chunk.slice(0, 20)}...`,
-    fullName: `《${s.documentTitle}》
-${s.chunk}`,
+    fullName: `《${s.documentTitle}》\n${s.chunk}`,
     similarity: Number((s.similarity * 100).toFixed(0)),
   }));
 
   return createPortal(
     <>
-      <div className={styles.overlay} onClick={onClose} />
-      <div className={styles.panel}>
-        <div className={styles.header}>
-          <h2 className={styles.title}>检索详情</h2>
-          <button className={styles.closeButton} onClick={onClose} type="button">
-            ✕
-          </button>
+      <div className="fixed inset-0 bg-black/30 z-[499] animate-[fadeIn_0.2s_ease]" onClick={onClose} />
+      <div className="fixed top-0 right-0 w-[480px] max-w-[90vw] h-screen bg-bg-primary shadow-lg z-[500] flex flex-col animate-[slideIn_0.25s_ease]">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-border-color shrink-0">
+          <h2 className="text-base font-semibold m-0">检索详情</h2>
+          <button className="bg-transparent border-none text-lg cursor-pointer text-text-secondary px-2 py-1 rounded hover:bg-hover-bg" onClick={onClose} type="button">✕</button>
         </div>
-        <div className={styles.content}>
+        <div className="flex-1 overflow-y-auto p-5">
           {chartData.length > 0 && (
-            <div className={styles.section}>
-              <p className={styles.sectionTitle}>文档相似度</p>
+            <div className="mb-6">
+              <p className="text-xs font-semibold mb-3 text-text-secondary">文档相似度</p>
               {chartData.map((item) => (
-                <div key={item.name} className={styles.chartRow}>
-                  <span className={styles.chartLabel} title={item.fullName}>
-                    {item.name}
-                  </span>
-                  <div className={styles.chartBarTrack}>
-                    <div
-                      className={styles.chartBar}
-                      style={{ width: `${String(item.similarity)}%` }}
-                    />
+                <div key={item.name} className="flex items-center gap-2.5 mb-2 text-xs">
+                  <span className="w-[90px] shrink-0 text-text-secondary truncate" title={item.fullName}>{item.name}</span>
+                  <div className="flex-1 h-2.5 bg-bg-tertiary rounded-full overflow-hidden">
+                    <div className="h-full rounded-full bg-accent transition-[width_0.3s_ease]" style={{ width: `${item.similarity}%` }} />
                   </div>
-                  <span className={styles.chartValue}>{String(item.similarity)}%</span>
+                  <span className="w-9 shrink-0 text-right text-text-tertiary text-xs">{item.similarity}%</span>
                 </div>
               ))}
             </div>
           )}
 
           {detail && (
-            <div className={styles.section}>
-              <p className={styles.sectionTitle}>检索来源贡献</p>
-              <div className={styles.sourceRow}>
-                <span className={styles.sourceLabel}>向量检索</span>
-                <div
-                  className={`${styles.sourceBar} ${styles.sourceBarVector}`}
-                  style={{
-                    width: `${String(Math.min((detail.vectorCount / Math.max(detail.mergedCount, 1)) * 100, 100))}%`,
-                  }}
-                />
-                <span className={styles.sourceCount}>{detail.vectorCount} 条</span>
-              </div>
-              <div className={styles.sourceRow}>
-                <span className={styles.sourceLabel}>关键词检索</span>
-                <div
-                  className={`${styles.sourceBar} ${styles.sourceBarKeyword}`}
-                  style={{
-                    width: `${String(Math.min((detail.keywordCount / Math.max(detail.mergedCount, 1)) * 100, 100))}%`,
-                  }}
-                />
-                <span className={styles.sourceCount}>{detail.keywordCount} 条</span>
-              </div>
+            <div className="mb-6">
+              <p className="text-xs font-semibold mb-3 text-text-secondary">检索来源贡献</p>
+              {[
+                { label: '向量检索', count: detail.vectorCount, color: 'bg-accent' },
+                { label: '关键词检索', count: detail.keywordCount, color: 'bg-[#34d399]' },
+              ].map(({ label, count, color }) => (
+                <div key={label} className="flex items-center gap-3 mb-2 text-xs">
+                  <span className="w-[100px] shrink-0 text-text-secondary">{label}</span>
+                  <div className="h-2 rounded transition-[width_0.3s_ease] ${color}" style={{ width: `${Math.min((count / Math.max(detail.mergedCount, 1)) * 100, 100)}%`, backgroundColor: color.includes('accent') ? 'var(--accent-color)' : '#34d399' }} />
+                  <span className="text-text-tertiary text-xs">{count} 条</span>
+                </div>
+              ))}
             </div>
           )}
 
           {message.reasoning && (
-            <div className={styles.section}>
-              <p className={styles.sectionTitle}>检索过程</p>
-              <pre className={styles.codeBlock}>{message.reasoning}</pre>
+            <div className="mb-6">
+              <p className="text-xs font-semibold mb-3 text-text-secondary">检索过程</p>
+              <pre className="bg-bg-tertiary border border-border-color rounded-md p-3 text-xs font-mono leading-relaxed max-h-[300px] overflow-y-auto whitespace-pre-wrap break-words text-text-secondary">{message.reasoning}</pre>
             </div>
           )}
         </div>
       </div>
+      <style>{`@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes slideIn{from{transform:translateX(100%)}to{transform:translateX(0)}}`}</style>
     </>,
     document.body,
   );

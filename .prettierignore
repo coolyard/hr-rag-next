@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+.next
+.claude
+.idea
+.vscode
+pnpm-lock.yaml
+coverage
+changes/
+CHANGELOG.md

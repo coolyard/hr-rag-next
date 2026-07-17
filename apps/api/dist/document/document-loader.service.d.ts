@@ -1,7 +1,7 @@
 import { OnModuleInit } from '@nestjs/common';
-import { EmbeddingService } from '@/embed/embed.service';
-import { KeywordSearchService } from '@/rag/keyword-search.service';
-import { VectorStoreService } from '@/vector/vector-store.service';
+import { EmbeddingService } from "../embed/embed.service";
+import { KeywordSearchService } from "../rag/keyword-search.service";
+import { VectorStoreService } from "../vector/vector-store.service";
 interface DocumentChunk {
     id: string;
     content: string;

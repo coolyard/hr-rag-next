@@ -1,4 +1,4 @@
-import type { RetrievalDetail, SourceCitation } from '@/rag/rag.interface';
+import type { RetrievalDetail, SourceCitation } from "../rag/rag.interface";
 export interface Message {
     id: string;
     role: 'user' | 'assistant' | 'system';

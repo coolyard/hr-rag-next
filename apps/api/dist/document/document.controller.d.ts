@@ -1,4 +1,4 @@
-import { VectorStoreService } from '@/vector/vector-store.service';
+import { VectorStoreService } from "../vector/vector-store.service";
 import type { MulterFile } from './document-upload.service';
 import { DocumentUploadService } from './document-upload.service';
 interface DocumentItem {

@@ -1,4 +1,4 @@
-import type { ToolResult } from '@/rag/rag.interface';
+import type { ToolResult } from "../rag/rag.interface";
 export interface ToolDefinition {
     name: string;
     title: string;

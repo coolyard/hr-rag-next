@@ -1,4 +1,4 @@
-import type { LeaveRecord, MonthlyMealSubsidy, User, UserProfile } from '@/auth/auth.interface';
+import type { LeaveRecord, MonthlyMealSubsidy, User, UserProfile } from "../auth/auth.interface";
 export interface IUserProfileService {
     getProfile(userId: string): UserProfile | null;
     isPersonalQuery(query: string): boolean;

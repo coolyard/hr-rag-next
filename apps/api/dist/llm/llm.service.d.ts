@@ -1,5 +1,5 @@
-import { type LLMConfig } from '@/llm/llm.config';
-import type { ILLMService } from '@/llm/llm.interface';
+import { type LLMConfig } from "./llm.config";
+import type { ILLMService } from "./llm.interface";
 export declare class LLMService implements ILLMService {
     private readonly config;
     private readonly logger;
