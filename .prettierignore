@@ -1,0 +1,16 @@
+node_modules
+dist
+build
+.next
+.claude
+.idea
+.vscode
+pnpm-lock.yaml
+coverage
+changes/
+CHANGELOG.md
+
+# Large generated/imported files
+docs/
+knowledge/
+**/next-env.d.ts

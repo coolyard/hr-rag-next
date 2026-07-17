@@ -1,5 +1,5 @@
-import { type EmbeddingConfig } from '@/embed/embed.config';
-import type { IEmbeddingService } from '@/embed/embed.interface';
+import { type EmbeddingConfig } from "./embed.config";
+import type { IEmbeddingService } from "./embed.interface";
 export declare class EmbeddingService implements IEmbeddingService {
     private readonly config;
     private readonly logger;

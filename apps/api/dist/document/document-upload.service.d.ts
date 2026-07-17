@@ -1,7 +1,7 @@
-import { DocumentLoader } from '@/document/document-loader.service';
-import { EmbeddingService } from '@/embed/embed.service';
-import { KeywordSearchService } from '@/rag/keyword-search.service';
-import { VectorStoreService } from '@/vector/vector-store.service';
+import { DocumentLoader } from "./document-loader.service";
+import { EmbeddingService } from "../embed/embed.service";
+import { KeywordSearchService } from "../rag/keyword-search.service";
+import { VectorStoreService } from "../vector/vector-store.service";
 export interface MulterFile {
     originalname: string;
     size: number;

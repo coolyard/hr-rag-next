@@ -15,6 +15,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/build/**',
       '**/node_modules/**',
+      '**/.next/**',
       '.claude/**',
       '.idea/**',
       '**/jest.config.ts',

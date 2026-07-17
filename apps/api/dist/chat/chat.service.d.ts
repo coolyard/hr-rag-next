@@ -1,6 +1,6 @@
-import type { Conversation, Message } from '@/chat/chat.interface';
-import { ConversationStoreService } from '@/chat/conversation-store.service';
-import type { RetrievalDetail, SourceCitation } from '@/rag/rag.interface';
+import type { Conversation, Message } from "./chat.interface";
+import { ConversationStoreService } from "./conversation-store.service";
+import type { RetrievalDetail, SourceCitation } from "../rag/rag.interface";
 export declare class ChatService {
     private readonly store;
     constructor(store: ConversationStoreService);

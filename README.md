@@ -2,7 +2,7 @@
 
 > 基于 RAG (Retrieval-Augmented Generation) 的企业内部 HR 知识问答系统。
 >
-> 技术栈：NestJS 11 + React 18 + TypeScript + Vite 5 + Ollama（本地真实模型）
+> 技术栈：NestJS 11 + React 19 + Next.js 16 + Tailwind CSS + Ollama（本地真实模型）
 >
 > 开发模式：Spec-Driven Agentic Development (SDAD)
 
@@ -34,13 +34,13 @@
 
 | 层级      | 技术                                                                    |
 | --------- | ----------------------------------------------------------------------- |
-| 前端      | React 18 + TypeScript + Vite 5 + Axios                                  |
+| 前端      | React 19 + TypeScript + Next.js 16 + Tailwind CSS                       |
 | 后端      | NestJS 11 + TypeScript + JWT                                            |
 | LLM       | Ollama `qwen2.5:7b-instruct`（本地）                                    |
 | Embedding | Ollama `nomic-embed-text`（本地，768维）                                |
 | 向量存储  | In-Memory（接口抽象，可替换为 Chroma 等）                               |
 | 数据库    | SQLite（Prisma ORM），表：Conversation + Message + EvalRun + EvalResult |
-| 测试      | Vitest（前端）+ Jest（后端）+ Playwright（E2E）                         |
+| 测试      | Vitest（前端）+ Playwright（E2E）                                       |
 | CI/CD     | GitHub Actions（quality + e2e + release-pr + release）                  |
 | 认证      | JWT + 内存用户表 + 全局 AuthGuard + RolesGuard                          |
 | 文件上传  | Multer（仅接受 .md 文件）                                               |
@@ -74,7 +74,10 @@ hr-rag-assistant/
 │       ├── src/
 │       │   ├── App.tsx            # 路由配置（4个页面 + 保护路由）
 │       │   ├── main.tsx           # 入口（AuthProvider + ThemeProvider）
-│       │   ├── api/               # Axios client + SSE streamer
+│       │   ├── api/               # SSE streamer (保留)
+│       │   ├── lib/               # apiClient, auth/theme types
+│       │   ├── providers/          # Auth, Theme, Conversation Provider
+│       │   ├── middleware.ts       # 路由守卫
 │       │   ├── components/        # 15 个组件（Chat/Document/Layout/Error/Theme）
 │       │   ├── context/           # AuthContext + ThemeContext
 │       │   ├── hooks/             # useChat
@@ -83,7 +86,9 @@ hr-rag-assistant/
 │       ├── e2e/                 # Playwright E2E 测试（13 个 spec 文件，45 个测试用例）
 │       ├── package.json
 │       ├── tsconfig.json
-│       └── vite.config.ts         # 代理 /api → localhost:3000
+│       ├── next.config.ts         # 代理 /api → localhost:3000
+│       ├── tailwind.config.ts
+│       └── postcss.config.cjs
 │
 ├── changes/                       # Spec-Driven 开发文档
 │   └── features/                 # 按功能划分（11 个 Feature）
@@ -380,12 +385,12 @@ ngrok http 3000
 
 ### 项目端口说明
 
-| 模式  | 端口    | 说明                    |
-| ----- | ------- | ----------------------- |
-| 开发  | :5173   | Vite dev server + proxy |
-| 开发  | :3000   | NestJS API（热重载）    |
-| 生产  | :3000   | NestJS serve API + 前端 |
-| ngrok | → :3000 | 公网 URL → 本地 3000    |
+| 模式  | 端口    | 说明                       |
+| ----- | ------- | -------------------------- |
+| 开发  | :5173   | Next.js dev server + proxy |
+| 开发  | :3000   | NestJS API（热重载）       |
+| 生产  | :3000   | NestJS serve API + 前端    |
+| ngrok | → :3000 | 公网 URL → 本地 3000       |
 
 ---
 

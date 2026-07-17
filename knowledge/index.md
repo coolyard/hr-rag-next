@@ -3,6 +3,7 @@
 ## 技术深度解析
 
 - [HR-RAG-全栈技术深度解析.md](./HR-RAG-全栈技术深度解析.md) — 项目技术全景
+- [React 19 + Next.js 16 + Tailwind CSS 迁移实战学习指南](./react-nextjs-tailwind-migration-guide.md) — 从 Vite SPA 到 App Router 混合渲染的技术演进与面试准备
 
 ## 核心模块
 

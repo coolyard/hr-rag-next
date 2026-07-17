@@ -1,50 +1,75 @@
-import { type FC } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+'use client';
 
-import styles from '@/components/Layout/Navbar.module.css';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { type FC } from 'react';
+
 import { ThemeToggle } from '@/components/Theme/ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
 
-export const Navbar: FC = () => {
+interface NavbarProps {
+  toggleSidebar?: () => void;
+  sidebarVisible?: boolean;
+}
+
+export const Navbar: FC<NavbarProps> = ({ toggleSidebar, sidebarVisible }) => {
   const { user, logout } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const pathname = usePathname();
 
   const handleLogout = () => {
     logout();
-    void navigate('/login', { replace: true });
+    // Auth guard in layout.tsx handles redirect when isAuthenticated becomes false
   };
 
-  const isActive = (path: string): string => {
-    return location.pathname === path ? styles.navLinkActive : styles.navLink;
-  };
+  const isActive = (path: string): boolean => pathname === path;
+
+  const navLinkClass = (path: string) =>
+    `px-3 py-1.5 rounded text-sm no-underline ${
+      isActive(path) ? 'bg-accent text-white' : 'text-text-primary hover:bg-hover-bg'
+    }`;
 
   return (
-    <nav className={styles.navbar}>
-      <span className={styles.brand}>HR 智能助手</span>
-      <div className={styles.navLinks}>
-        <Link to="/chat" className={isActive('/chat')}>
-          💬 <span className={styles.navLabel}>对话</span>
+    <nav className="flex items-center h-14 px-4 bg-bg-primary border-b border-border-color gap-4 shrink-0">
+      {sidebarVisible && toggleSidebar && (
+        <button
+          onClick={toggleSidebar}
+          className="md:hidden flex items-center justify-center w-9 h-9 border-none bg-transparent text-xl cursor-pointer text-text-primary p-0 rounded hover:bg-hover-bg"
+          aria-label="切换侧边栏"
+          type="button"
+        >
+          ☰
+        </button>
+      )}
+      <span className="text-lg font-bold shrink-0">HR 智能助手</span>
+      <div className="flex items-center gap-1">
+        <Link href="/chat" className={navLinkClass('/chat')}>
+          💬 <span className="hidden sm:inline">对话</span>
         </Link>
-        <Link to="/documents" className={isActive('/documents')}>
-          📚 <span className={styles.navLabel}>文档</span>
+        <Link href="/documents" className={navLinkClass('/documents')}>
+          📚 <span className="hidden sm:inline">文档</span>
         </Link>
-        <Link to="/profile" className={isActive('/profile')}>
-          👤 <span className={styles.navLabel}>我的</span>
+        <Link href="/profile" className={navLinkClass('/profile')}>
+          👤 <span className="hidden sm:inline">我的</span>
         </Link>
         {user?.role === 'hr' && (
-          <Link to="/evaluation" className={isActive('/evaluation')}>
-            📊 <span className={styles.navLabel}>评估</span>
+          <Link href="/evaluation" className={navLinkClass('/evaluation')}>
+            📊 <span className="hidden sm:inline">评估</span>
           </Link>
         )}
       </div>
-      <div className={styles.right}>
+      <div className="flex items-center gap-3 ml-auto">
         <ThemeToggle />
         {user && (
-          <div className={styles.userInfo}>
-            <span className={styles.userName}>{user.displayName}</span>
-            <span className={styles.userRole}>{user.role === 'hr' ? 'HR专员' : '员工'}</span>
-            <button className={styles.logoutButton} onClick={handleLogout} type="button">
+          <div className="flex items-center gap-2 text-sm">
+            <span className="text-text-primary">{user.displayName}</span>
+            <span className="text-text-secondary text-xs">
+              {user.role === 'hr' ? 'HR专员' : '员工'}
+            </span>
+            <button
+              className="text-xs text-text-tertiary hover:text-accent bg-transparent border-none cursor-pointer p-0"
+              onClick={handleLogout}
+              type="button"
+            >
               退出登录
             </button>
           </div>

@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import { client } from '@/api/client';
+import { apiClient } from '@/lib/api-client';
 
 export interface ConversationItem {
   id: string;
@@ -16,8 +16,7 @@ export function useConversations() {
 
   const fetchList = useCallback(async () => {
     try {
-      const res = await client.get<ConversationItem[]>('/conversations');
-      const data = Array.isArray(res.data) ? res.data : [];
+      const data = await apiClient<ConversationItem[]>('/conversations');
       setConversations(data);
     } catch {
       setConversations([]);
@@ -28,8 +27,7 @@ export function useConversations() {
 
   const createConversation = useCallback(async () => {
     try {
-      const res = await client.post<ConversationItem>('/conversations');
-      const data = res.data;
+      const data = await apiClient<ConversationItem>('/conversations', { method: 'POST' });
       setConversations((prev) => [data, ...prev]);
       setActiveConvId(data.id);
       return data;
@@ -39,13 +37,13 @@ export function useConversations() {
   }, []);
 
   const renameConversation = useCallback(async (id: string, title: string) => {
-    await client.patch(`/conversations/${id}`, { title });
+    await apiClient(`/conversations/${id}`, { method: 'PATCH', body: JSON.stringify({ title }) });
     setConversations((prev) => prev.map((c) => (c.id === id ? { ...c, title } : c)));
   }, []);
 
   const deleteConversation = useCallback(
     async (id: string) => {
-      await client.delete(`/conversations/${id}`);
+      await apiClient(`/conversations/${id}`, { method: 'DELETE' });
       setConversations((prev) => prev.filter((c) => c.id !== id));
       if (activeConvId === id) {
         setActiveConvId(null);

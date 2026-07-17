@@ -1,12 +1,12 @@
-import { ChatService } from '@/chat/chat.service';
-import { EmbeddingService } from '@/embed/embed.service';
-import { LLMService } from '@/llm/llm.service';
-import { KeywordSearchService } from '@/rag/keyword-search.service';
-import { QueryClassifier } from '@/rag/query-classifier';
-import type { StreamChunk } from '@/rag/rag.interface';
-import { ToolRegistryService } from '@/tool/tool-registry.service';
-import { UserProfileService } from '@/user-profile/user-profile.service';
-import { VectorStoreService } from '@/vector/vector-store.service';
+import { ChatService } from "../chat/chat.service";
+import { EmbeddingService } from "../embed/embed.service";
+import { LLMService } from "../llm/llm.service";
+import { KeywordSearchService } from "./keyword-search.service";
+import { QueryClassifier } from "./query-classifier";
+import type { StreamChunk } from "./rag.interface";
+import { ToolRegistryService } from "../tool/tool-registry.service";
+import { UserProfileService } from "../user-profile/user-profile.service";
+import { VectorStoreService } from "../vector/vector-store.service";
 export declare const REJECTION_PHRASE = "\u6839\u636E\u73B0\u6709 HR \u6587\u6863\uFF0C\u65E0\u6CD5\u786E\u8BA4\u8BE5\u95EE\u9898\u7684\u7B54\u6848\u3002\u5EFA\u8BAE\u8054\u7CFB HR \u90E8\u95E8\u83B7\u53D6\u51C6\u786E\u4FE1\u606F\u3002";
 export declare class RAGService {
     private readonly embeddingService;
