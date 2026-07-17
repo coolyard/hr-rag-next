@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useAuth } from '@/hooks/useAuth';
 import { getStoredCredentials } from '@/utils/storage';
@@ -66,7 +66,9 @@ export default function LoginPage() {
             className="w-full px-3.5 py-2.5 border border-input-border rounded-lg text-sm outline-none bg-input-bg text-text-primary focus:border-accent disabled:opacity-60 box-border"
             type="text"
             value={username}
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={(e) => {
+              setUsername(e.target.value);
+            }}
             onKeyDown={handleKeyDown}
             placeholder="请输入账号"
             disabled={submitting}
@@ -78,7 +80,9 @@ export default function LoginPage() {
             className="w-full px-3.5 py-2.5 border border-input-border rounded-lg text-sm outline-none bg-input-bg text-text-primary focus:border-accent disabled:opacity-60 box-border"
             type="password"
             value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+            }}
             onKeyDown={handleKeyDown}
             placeholder="请输入密码"
             disabled={submitting}
@@ -86,7 +90,14 @@ export default function LoginPage() {
           />
         </div>
         <label className="flex items-center gap-2 mb-4 text-xs text-text-secondary cursor-pointer">
-          <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="w-4 h-4 accent-accent" />
+          <input
+            type="checkbox"
+            checked={remember}
+            onChange={(e) => {
+              setRemember(e.target.checked);
+            }}
+            className="w-4 h-4 accent-accent"
+          />
           记住用户名和密码
         </label>
         {error && <p className="text-xs text-error mb-4">{error}</p>}
@@ -101,10 +112,16 @@ export default function LoginPage() {
         <div className="mt-5 p-3.5 rounded-lg bg-bg-secondary">
           <p className="text-xs font-semibold text-text-tertiary mb-2">演示账号</p>
           <p className="text-xs text-text-secondary font-mono mb-1">
-            <span className="inline-block min-w-[60px] font-sans font-medium text-text-primary">HR 专员</span> hr / 123456
+            <span className="inline-block min-w-[60px] font-sans font-medium text-text-primary">
+              HR 专员
+            </span>{' '}
+            hr / 123456
           </p>
           <p className="text-xs text-text-secondary font-mono">
-            <span className="inline-block min-w-[60px] font-sans font-medium text-text-primary">普通员工</span> employee / 123456
+            <span className="inline-block min-w-[60px] font-sans font-medium text-text-primary">
+              普通员工
+            </span>{' '}
+            employee / 123456
           </p>
         </div>
       </div>

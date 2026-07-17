@@ -1,7 +1,7 @@
 import { type FC, useCallback, useEffect, useRef, useState } from 'react';
 
-import { type ThemeMode } from '@/lib/theme-context';
 import { useTheme } from '@/hooks/useTheme';
+import { type ThemeMode } from '@/lib/theme-context';
 
 const MODE_ICONS: Record<ThemeMode, string> = {
   light: '☼',
@@ -23,7 +23,9 @@ export const ThemeToggle: FC = () => {
   const [mounted, setMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleToggle = useCallback(() => {
     setOpen((prev) => !prev);
@@ -68,9 +70,7 @@ export const ThemeToggle: FC = () => {
             <button
               key={m}
               className={`flex items-center gap-2 w-full px-3 py-2 text-sm border-none bg-transparent cursor-pointer whitespace-nowrap ${
-                m === mode
-                  ? 'text-accent bg-accent/5'
-                  : 'text-text-primary hover:bg-hover-bg'
+                m === mode ? 'text-accent bg-accent/5' : 'text-text-primary hover:bg-hover-bg'
               }`}
               onClick={() => {
                 handleSelect(m);

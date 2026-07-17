@@ -124,9 +124,7 @@ export const Sidebar: FC<SidebarProps> = ({
       </div>
 
       <div className="flex-1 overflow-y-auto">
-        {isLoading && (
-          <p className="text-center text-text-tertiary text-sm py-8">加载中...</p>
-        )}
+        {isLoading && <p className="text-center text-text-tertiary text-sm py-8">加载中...</p>}
         {!isLoading && filtered.length === 0 && (
           <p className="text-center text-text-tertiary text-sm py-8">
             {search.length > 0 ? '无匹配结果' : '暂无对话'}
@@ -135,10 +133,10 @@ export const Sidebar: FC<SidebarProps> = ({
         {filtered.map((conv) => (
           <div
             key={conv.id}
-              className={`relative flex items-center px-3 py-2.5 cursor-pointer text-sm border-b border-border-color/50 group ${
-                activeConvId === conv.id
-                  ? 'bg-accent/10 text-text-primary'
-                  : 'text-text-primary hover:bg-hover-bg'
+            className={`relative flex items-center px-3 py-2.5 cursor-pointer text-sm border-b border-border-color/50 group ${
+              activeConvId === conv.id
+                ? 'bg-accent/10 text-text-primary'
+                : 'text-text-primary hover:bg-hover-bg'
             }`}
             onClick={() => {
               if (editingId !== conv.id) {

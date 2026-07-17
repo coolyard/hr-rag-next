@@ -1,7 +1,7 @@
-import { type FC, useCallback, useEffect, useState } from 'react';
+import { type FC, useEffect, useState } from 'react';
 
-import { apiClient } from '@/lib/api-client';
 import type { HRDocument } from '@/components/Document/DocumentCard';
+import { apiClient } from '@/lib/api-client';
 import { renderMarkdown } from '@/utils/markdown';
 
 interface DocumentViewerProps {
@@ -31,13 +31,19 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ document: doc, onClose
       }
     };
     void fetchContent();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [doc]);
 
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
     if (doc) document.addEventListener('keydown', handler);
-    return () => document.removeEventListener('keydown', handler);
+    return () => {
+      document.removeEventListener('keydown', handler);
+    };
   }, [doc, onClose]);
 
   if (!doc) return null;
@@ -45,11 +51,15 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ document: doc, onClose
   return (
     <div
       className="fixed inset-0 bg-black/50 z-[1000] flex items-center justify-center p-6"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
       role="dialog"
       aria-modal="true"
       tabIndex={-1}
-      onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') onClose();
+      }}
     >
       <div className="bg-bg-primary rounded-xl w-full max-w-[800px] max-h-[85vh] flex flex-col shadow-xl">
         <div className="flex items-center justify-between px-6 py-5 border-b border-border-color shrink-0">

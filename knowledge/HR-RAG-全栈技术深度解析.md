@@ -2,7 +2,6 @@
 > 当前前端已从 `React 18 + Vite 5 + CSS Modules + Axios`
 > 升级为 `React 19 + Next.js 16 (App Router) + Tailwind CSS + apiClient`。
 > 后端 `NestJS 11` 无改动。详细迁移规格见 `changes/features/migrate-to-nextjs/`。
->
 
 # HR RAG Assistant — 全栈技术深度解析与学习指南
 

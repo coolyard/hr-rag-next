@@ -64,24 +64,21 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     setIsLoading(false);
   }, []);
 
-  const login = useCallback(
-    async (username: string, password: string, remember = false) => {
-      const data = await apiClient<{ access_token: string; user: AuthUser }>('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ username, password }),
-      });
+  const login = useCallback(async (username: string, password: string, remember = false) => {
+    const data = await apiClient<{ access_token: string; user: AuthUser }>('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password }),
+    });
 
-      const { access_token, user: loginUser } = data;
-      localStorage.setItem(TOKEN_KEY, access_token);
-      if (remember) {
-        localStorage.setItem(REMEMBER_KEY, JSON.stringify({ username, password }));
-      } else {
-        localStorage.removeItem(REMEMBER_KEY);
-      }
-      setUser(loginUser);
-    },
-    [],
-  );
+    const { access_token, user: loginUser } = data;
+    localStorage.setItem(TOKEN_KEY, access_token);
+    if (remember) {
+      localStorage.setItem(REMEMBER_KEY, JSON.stringify({ username, password }));
+    } else {
+      localStorage.removeItem(REMEMBER_KEY);
+    }
+    setUser(loginUser);
+  }, []);
 
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_KEY);

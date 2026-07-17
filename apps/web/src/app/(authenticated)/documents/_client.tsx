@@ -5,11 +5,11 @@ export const revalidate = 60;
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { apiClient } from '@/lib/api-client';
-import { useAuth } from '@/hooks/useAuth';
 import { DocumentCard, type HRDocument } from '@/components/Document/DocumentCard';
 import { DocumentUploader } from '@/components/Document/DocumentUploader';
 import { DocumentViewer } from '@/components/Document/DocumentViewer';
+import { useAuth } from '@/hooks/useAuth';
+import { apiClient } from '@/lib/api-client';
 
 const CATEGORY_FILTERS = [
   { id: '', name: '全部' },
@@ -40,7 +40,9 @@ export default function DocumentPage() {
     }
   }, []);
 
-  useEffect(() => { void fetchDocuments(); }, [fetchDocuments]);
+  useEffect(() => {
+    void fetchDocuments();
+  }, [fetchDocuments]);
 
   const filteredDocuments = useMemo(() => {
     let result = documents;
@@ -56,10 +58,16 @@ export default function DocumentPage() {
     (id: string) => {
       const doc = documents.find((d) => d.id === id);
       if (doc) setSelectedDoc(doc);
-    }, [documents]);
+    },
+    [documents],
+  );
 
-  const handleCloseViewer = useCallback(() => setSelectedDoc(null), []);
-  const handleUploadSuccess = useCallback(() => { void fetchDocuments(); }, [fetchDocuments]);
+  const handleCloseViewer = useCallback(() => {
+    setSelectedDoc(null);
+  }, []);
+  const handleUploadSuccess = useCallback(() => {
+    void fetchDocuments();
+  }, [fetchDocuments]);
 
   return (
     <div className="flex flex-col flex-1 bg-bg-primary">
@@ -75,7 +83,9 @@ export default function DocumentPage() {
           className="w-full max-w-[400px] px-4 py-2 border border-input-border rounded-lg bg-input-bg text-text-primary text-sm outline-none focus:border-accent placeholder:text-text-tertiary"
           type="text"
           value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+          }}
           placeholder="搜索文档标题..."
         />
         <div className="flex gap-2 flex-wrap">
@@ -87,7 +97,9 @@ export default function DocumentPage() {
                   ? 'border-accent bg-accent text-white'
                   : 'border-border-color bg-card-bg text-text-secondary hover:bg-hover-bg'
               }`}
-              onClick={() => setActiveCategory(cat.id)}
+              onClick={() => {
+                setActiveCategory(cat.id);
+              }}
               type="button"
             >
               {cat.name}

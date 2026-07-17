@@ -13,5 +13,9 @@ const config: Record<string, { text: string; classes: string }> = {
 export const ConfidenceBadge: React.FC<ConfidenceBadgeProps> = ({ level }) => {
   if (!level) return null;
   const c = config[level];
-  return <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${c.classes}`}>{c.text}</span>;
+  return (
+    <span className={`inline-block px-2 py-0.5 rounded text-xs font-medium ${c.classes}`}>
+      {c.text}
+    </span>
+  );
 };

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+
 import './globals.css';
-import { ThemeProvider } from '@/providers/ThemeProvider';
 import { AuthProvider } from '@/providers/AuthProvider';
+import { ThemeProvider } from '@/providers/ThemeProvider';
 
 export const metadata: Metadata = {
   title: 'HR RAG Assistant',

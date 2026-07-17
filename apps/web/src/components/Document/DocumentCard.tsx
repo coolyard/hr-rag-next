@@ -25,7 +25,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  return `${String(d.getFullYear())}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
 function categoryColor(doc: HRDocument) {
@@ -44,7 +44,9 @@ function categoryColor(doc: HRDocument) {
 export const DocumentCard: FC<DocumentCardProps> = ({ document: doc, onClick }) => {
   const { bg, text } = categoryColor(doc);
 
-  const handleClick = useCallback(() => onClick(doc.id), [doc.id, onClick]);
+  const handleClick = useCallback(() => {
+    onClick(doc.id);
+  }, [doc.id, onClick]);
 
   return (
     <div
@@ -53,9 +55,14 @@ export const DocumentCard: FC<DocumentCardProps> = ({ document: doc, onClick }) 
       onClick={handleClick}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => { if (e.key === 'Enter') onClick(doc.id); }}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') onClick(doc.id);
+      }}
     >
-      <span className="text-xs font-semibold opacity-80 uppercase tracking-wide" style={{ color: text }}>
+      <span
+        className="text-xs font-semibold opacity-80 uppercase tracking-wide"
+        style={{ color: text }}
+      >
         {CATEGORY_LABELS[doc.category] || doc.categoryName}
       </span>
       <h3 className="text-base font-semibold m-0 leading-snug">{doc.title}</h3>

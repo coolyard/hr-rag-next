@@ -1,11 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
+import { useCallback, useEffect, useState } from 'react';
+
 import { Navbar } from '@/components/Layout/Navbar';
 import { Sidebar } from '@/components/Layout/Sidebar';
-import { ConversationProvider, useConversationCtx } from '@/providers/ConversationProvider';
 import { useAuth } from '@/hooks/useAuth';
+import { ConversationProvider, useConversationCtx } from '@/providers/ConversationProvider';
 
 export default function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -23,8 +24,12 @@ function AuthenticatedLayoutInner({ children }: { children: React.ReactNode }) {
 
   // ALL hooks must be before early returns (Rules of Hooks)
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const toggleSidebar = useCallback(() => setSidebarOpen((v) => !v), []);
-  const closeSidebar = useCallback(() => setSidebarOpen(false), []);
+  const toggleSidebar = useCallback(() => {
+    setSidebarOpen((v) => !v);
+  }, []);
+  const closeSidebar = useCallback(() => {
+    setSidebarOpen(false);
+  }, []);
   const sidebarVisible = pathname === '/chat';
 
   useEffect(() => {
@@ -34,12 +39,20 @@ function AuthenticatedLayoutInner({ children }: { children: React.ReactNode }) {
   }, [isAuthenticated, isLoading, pathname, router]);
 
   const {
-    conversations, activeConvId, isLoading: convsLoading, fetchList,
-    createConversation, renameConversation, deleteConversation, selectConversation,
+    conversations,
+    activeConvId,
+    isLoading: convsLoading,
+    fetchList,
+    createConversation,
+    renameConversation,
+    deleteConversation,
+    selectConversation,
   } = conv;
 
   useEffect(() => {
-    if (pathname === '/chat') { void fetchList(); }
+    if (pathname === '/chat') {
+      void fetchList();
+    }
   }, [fetchList, pathname]);
 
   const handleNew = useCallback(async () => {
@@ -72,10 +85,18 @@ function AuthenticatedLayoutInner({ children }: { children: React.ReactNode }) {
           conversations={conversations}
           activeConvId={activeConvId}
           isLoading={convsLoading}
-          onNew={handleNew}
-          onSelect={handleSelect}
-          onRename={(id, title) => renameConversation(id, title).catch(() => {})}
-          onDelete={handleDelete}
+          onNew={() => {
+            void handleNew();
+          }}
+          onSelect={(id) => {
+            handleSelect(id);
+          }}
+          onRename={(id, title) => {
+            renameConversation(id, title).catch(() => {});
+          }}
+          onDelete={(id) => {
+            handleDelete(id);
+          }}
         />
       )}
       {sidebarVisible && sidebarOpen && (

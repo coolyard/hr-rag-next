@@ -17,10 +17,7 @@ const QUICK_QUESTIONS = [
 ];
 
 export default function ChatPage() {
-  const {
-    activeConvId,
-    fetchList,
-  } = useConversationCtx();
+  const { activeConvId, fetchList } = useConversationCtx();
 
   const {
     messages,
@@ -47,16 +44,23 @@ export default function ChatPage() {
     }
   }, []);
 
-  useEffect(() => { scrollToBottom(); }, [messages, scrollToBottom]);
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, scrollToBottom]);
 
   const handleSend = useCallback(() => {
     if (inputValue.trim().length === 0 || isLoading) return;
-    void sendMessage(inputValue).then(() => { void fetchList(); });
+    void sendMessage(inputValue).then(() => {
+      void fetchList();
+    });
   }, [inputValue, isLoading, sendMessage, fetchList]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        handleSend();
+      }
     },
     [handleSend],
   );
@@ -83,12 +87,17 @@ export default function ChatPage() {
 
   const handleToolCancel = useCallback(() => {}, []);
 
-  const handleRetry = useCallback((messageId: string) => { retryMessage(messageId); }, [retryMessage]);
+  const handleRetry = useCallback(
+    (messageId: string) => {
+      retryMessage(messageId);
+    },
+    [retryMessage],
+  );
 
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
-      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 120)}px`;
+      textareaRef.current.style.height = `${String(Math.min(textareaRef.current.scrollHeight, 120))}px`;
     }
   }, [inputValue]);
 
@@ -99,8 +108,20 @@ export default function ChatPage() {
     <div className="flex flex-col flex-1 h-[calc(100vh-56px)] bg-bg-primary text-text-primary">
       {hasMessages && (
         <div className="flex gap-2 px-4 py-1.5 border-b border-border-color bg-bg-secondary shrink-0">
-          <button className="px-3 py-1 border border-border-color rounded-md bg-transparent text-text-secondary text-xs cursor-pointer hover:bg-hover-bg" onClick={newConversation} type="button">新对话</button>
-          <button className="px-3 py-1 border border-border-color rounded-md bg-transparent text-text-secondary text-xs cursor-pointer hover:bg-hover-bg" onClick={clearConversation} type="button">清除</button>
+          <button
+            className="px-3 py-1 border border-border-color rounded-md bg-transparent text-text-secondary text-xs cursor-pointer hover:bg-hover-bg"
+            onClick={newConversation}
+            type="button"
+          >
+            新对话
+          </button>
+          <button
+            className="px-3 py-1 border border-border-color rounded-md bg-transparent text-text-secondary text-xs cursor-pointer hover:bg-hover-bg"
+            onClick={clearConversation}
+            type="button"
+          >
+            清除
+          </button>
         </div>
       )}
 
@@ -108,13 +129,19 @@ export default function ChatPage() {
         {!hasMessages && (
           <div className="flex flex-col items-center justify-center h-full px-10 text-center">
             <p className="text-xl font-semibold text-text-primary m-0 mb-2">有什么可以帮您的？</p>
-            <p className="text-sm text-text-secondary m-0">您可以询问关于年假、报销、晋升、考勤、福利等 HR 相关问题</p>
+            <p className="text-sm text-text-secondary m-0">
+              您可以询问关于年假、报销、晋升、考勤、福利等 HR 相关问题
+            </p>
             <div className="flex flex-col items-center gap-2 mt-6 w-full max-w-[480px]">
               {QUICK_QUESTIONS.map((q) => (
                 <button
                   key={q}
                   className="w-full px-4 py-2.5 border border-border-color rounded-lg bg-card-bg text-text-primary text-sm font-inherit text-left cursor-pointer transition-colors hover:bg-hover-bg hover:border-accent disabled:opacity-50 disabled:cursor-not-allowed"
-                  onClick={() => { void sendMessage(q).then(() => { void fetchList(); }); }}
+                  onClick={() => {
+                    void sendMessage(q).then(() => {
+                      void fetchList();
+                    });
+                  }}
                   disabled={isLoading}
                   type="button"
                 >
@@ -129,9 +156,17 @@ export default function ChatPage() {
           <div key={msg.id}>
             <ChatMessage
               message={msg}
-              onFollowUp={(q) => { void sendMessage(q).then(() => { void fetchList(); }); }}
-              onRegenerate={(id) => { regenerate(id); }}
-              onToolConfirm={(toolCallId, toolName, args) => { void confirmToolCall(toolCallId, toolName, args); }}
+              onFollowUp={(q) => {
+                void sendMessage(q).then(() => {
+                  void fetchList();
+                });
+              }}
+              onRegenerate={(id) => {
+                regenerate(id);
+              }}
+              onToolConfirm={(toolCallId, toolName, args) => {
+                void confirmToolCall(toolCallId, toolName, args);
+              }}
               onToolCancel={handleToolCancel}
             />
             {msg.status === 'error' && msg.role === 'assistant' && (
@@ -164,7 +199,8 @@ export default function ChatPage() {
           if (totalCompletion > 0) {
             return (
               <div className="px-4 py-2 text-xs text-text-tertiary text-center border-t border-border-color mx-4">
-                本轮 · Prompt ~{totalPrompt} | Completion ~{totalCompletion} | 总计 ~{totalPrompt + totalCompletion} tokens
+                本轮 · Prompt ~{totalPrompt} | Completion ~{totalCompletion} | 总计 ~
+                {String(totalPrompt + totalCompletion)} tokens
               </div>
             );
           }
@@ -185,7 +221,9 @@ export default function ChatPage() {
           disabled={isLoading}
         />
         <div className="flex items-center justify-between mt-2">
-          <span className="text-xs text-text-secondary">{charCount}/{MAX_CHARS}</span>
+          <span className="text-xs text-text-secondary">
+            {charCount}/{MAX_CHARS}
+          </span>
           {isLoading ? (
             <button
               className="inline-flex items-center justify-center px-5 py-2 border-none rounded-lg bg-error text-white text-sm font-medium cursor-pointer transition-opacity hover:opacity-85"

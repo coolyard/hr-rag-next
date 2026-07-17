@@ -1,8 +1,8 @@
 'use client';
 
-import { type FC } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
+import { type FC } from 'react';
 
 import { ThemeToggle } from '@/components/Theme/ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
@@ -14,7 +14,6 @@ interface NavbarProps {
 
 export const Navbar: FC<NavbarProps> = ({ toggleSidebar, sidebarVisible }) => {
   const { user, logout } = useAuth();
-  const router = useRouter();
   const pathname = usePathname();
 
   const handleLogout = () => {

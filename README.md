@@ -34,13 +34,13 @@
 
 | 层级      | 技术                                                                    |
 | --------- | ----------------------------------------------------------------------- |
-| 前端      | React 19 + TypeScript + Next.js 16 + Tailwind CSS                                  |
+| 前端      | React 19 + TypeScript + Next.js 16 + Tailwind CSS                       |
 | 后端      | NestJS 11 + TypeScript + JWT                                            |
 | LLM       | Ollama `qwen2.5:7b-instruct`（本地）                                    |
 | Embedding | Ollama `nomic-embed-text`（本地，768维）                                |
 | 向量存储  | In-Memory（接口抽象，可替换为 Chroma 等）                               |
 | 数据库    | SQLite（Prisma ORM），表：Conversation + Message + EvalRun + EvalResult |
-| 测试      | Vitest（前端）+ Playwright（E2E）                         |
+| 测试      | Vitest（前端）+ Playwright（E2E）                                       |
 | CI/CD     | GitHub Actions（quality + e2e + release-pr + release）                  |
 | 认证      | JWT + 内存用户表 + 全局 AuthGuard + RolesGuard                          |
 | 文件上传  | Multer（仅接受 .md 文件）                                               |
@@ -385,12 +385,12 @@ ngrok http 3000
 
 ### 项目端口说明
 
-| 模式  | 端口    | 说明                    |
-| ----- | ------- | ----------------------- |
+| 模式  | 端口    | 说明                       |
+| ----- | ------- | -------------------------- |
 | 开发  | :5173   | Next.js dev server + proxy |
-| 开发  | :3000   | NestJS API（热重载）    |
-| 生产  | :3000   | NestJS serve API + 前端 |
-| ngrok | → :3000 | 公网 URL → 本地 3000    |
+| 开发  | :3000   | NestJS API（热重载）       |
+| 生产  | :3000   | NestJS serve API + 前端    |
+| ngrok | → :3000 | 公网 URL → 本地 3000       |
 
 ---
 

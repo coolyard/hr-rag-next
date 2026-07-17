@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState } from 'react';
 
-import { apiClient } from '@/lib/api-client';
 import { streamAsk } from '@/api/sse';
 import type { SourceCitation } from '@/api/sse';
+import { apiClient } from '@/lib/api-client';
 
 export interface Message {
   id: string;

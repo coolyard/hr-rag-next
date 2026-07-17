@@ -9,3 +9,7 @@ pnpm-lock.yaml
 coverage
 changes/
 CHANGELOG.md
+
+# Large generated/imported files
+docs/
+knowledge/

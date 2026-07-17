@@ -19,19 +19,20 @@
 
 ### 1.1 React 18 → 19 核心变化速览
 
-| 特性 | React 18 | React 19 | 本项目是否使用 |
-|------|----------|----------|--------------|
-| 并发渲染 | Suspense 基础支持 | Suspense 增强 + `use()` | 部分（Suspense） |
-| Hooks 规则 | useState / useEffect 等 | 不变，完全兼容 | ✅ 大量使用 |
-| Class 组件 | 支持 | 继续支持（无 break change） | 已迁移到 error.tsx |
-| `createPortal` | 支持 | 支持 | ✅ RetrievalPanel |
-| `forwardRef` | 单独 API | `ref` 作为 prop | 未使用 |
-| **React Compiler** | 无 | 可选启用（自动 memo） | 未使用 |
-| Server Actions | 无 | 内置支持 | 未使用（纯客户端） |
-| Hydration | — | 更好的错误提示 | ✅ 已处理 ThemeToggle |
-| `use()` Hook | 无 | 可直接读取 Promise/Context | 未使用 |
+| 特性               | React 18                | React 19                    | 本项目是否使用        |
+| ------------------ | ----------------------- | --------------------------- | --------------------- |
+| 并发渲染           | Suspense 基础支持       | Suspense 增强 + `use()`     | 部分（Suspense）      |
+| Hooks 规则         | useState / useEffect 等 | 不变，完全兼容              | ✅ 大量使用           |
+| Class 组件         | 支持                    | 继续支持（无 break change） | 已迁移到 error.tsx    |
+| `createPortal`     | 支持                    | 支持                        | ✅ RetrievalPanel     |
+| `forwardRef`       | 单独 API                | `ref` 作为 prop             | 未使用                |
+| **React Compiler** | 无                      | 可选启用（自动 memo）       | 未使用                |
+| Server Actions     | 无                      | 内置支持                    | 未使用（纯客户端）    |
+| Hydration          | —                       | 更好的错误提示              | ✅ 已处理 ThemeToggle |
+| `use()` Hook       | 无                      | 可直接读取 Promise/Context  | 未使用                |
 
 #### 关键结论
+
 现有的 React 18 代码（hooks、context、portal）**100% 兼容 React 19**，无需任何改动。唯一需要留意的是 hydration 相关的问题（见下文）。
 
 > **面试考点：** "React 19 相对于 18 有哪些非破坏性变化？项目的旧代码需要全部重写吗？"
@@ -39,6 +40,7 @@
 ### 1.2 TypeScript 类型包升级
 
 旧配置（React 18）：
+
 ```json
 {
   "@types/react": "^18.3.0",
@@ -47,6 +49,7 @@
 ```
 
 新配置（React 19）：
+
 ```json
 {
   "@types/react": "^19.0.0",
@@ -69,27 +72,30 @@ export const ThemeToggle: FC = () => {
   const { mode, setMode } = useTheme();
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <button>
-      {mounted ? MODE_ICONS[mode] : '◐'}  {/* hydration 期间固定显示 ◐ */}
+      {mounted ? MODE_ICONS[mode] : '◐'} {/* hydration 期间固定显示 ◐ */}
     </button>
   );
 };
 ```
 
 **原理：**
+
 1. 服务端渲染：`mounted = false`，渲染 `◐`（固定值）
 2. Hydration：React 匹配服务端 HTML ← `mounted = false`，也渲染 `◐` → **匹配成功 ✅**
 3. Hydration 后：`useEffect` 触发 `mounted = true`，切换到实际图标
 
 **解决方案 2 — suppressHydrationWarning（备选）：**
+
 ```tsx
-<button suppressHydrationWarning>
-  {MODE_ICONS[mode]}
-</button>
+<button suppressHydrationWarning>{MODE_ICONS[mode]}</button>
 ```
+
 适用于不重要的文本差异（如 ICON），生产环境下无影响。
 
 > **面试考点：** "服务端渲染（SSR）时如何处理 localStorage 相关的 hydration mismatch？"
@@ -102,17 +108,17 @@ export const ThemeToggle: FC = () => {
 
 ### 2.1 为什么选择 App Router？
 
-| 对比项 | Pages Router（旧） | App Router（新） |
-|--------|-------------------|-----------------|
-| 路由定义 | `pages/xxx.tsx` 文件系统 | `app/xxx/page.tsx` 文件系统 |
-| 布局 | 无原生布局 \| 手动嵌套 | `layout.tsx` 原生嵌套 |
-| 渲染策略 | 固定（SSR / SSG） | 每页可配（SSG / ISR / SSR / Dynamic） |
-| Server Components | 无 | 支持 |
-| 路由组 | 无 | `(group)` 共享布局 |
-| 并行路由 | 无 | 支持 |
-| 中间件 | 无 | `middleware.ts` |
-| 加载状态 | 手动实现 | `loading.tsx` 自动 Suspense |
-| 错误边界 | 手动实现 | `error.tsx` 自动 Error Boundary |
+| 对比项            | Pages Router（旧）       | App Router（新）                      |
+| ----------------- | ------------------------ | ------------------------------------- |
+| 路由定义          | `pages/xxx.tsx` 文件系统 | `app/xxx/page.tsx` 文件系统           |
+| 布局              | 无原生布局 \| 手动嵌套   | `layout.tsx` 原生嵌套                 |
+| 渲染策略          | 固定（SSR / SSG）        | 每页可配（SSG / ISR / SSR / Dynamic） |
+| Server Components | 无                       | 支持                                  |
+| 路由组            | 无                       | `(group)` 共享布局                    |
+| 并行路由          | 无                       | 支持                                  |
+| 中间件            | 无                       | `middleware.ts`                       |
+| 加载状态          | 手动实现                 | `loading.tsx` 自动 Suspense           |
+| 错误边界          | 手动实现                 | `error.tsx` 自动 Error Boundary       |
 
 ### 2.2 本项目目录结构（App Router 实战）
 
@@ -140,14 +146,16 @@ src/app/
 #### 2.3.1 Layout 嵌套（Root Layout + Route Group Layout）
 
 **根布局（Root Layout）：**
+
 ```tsx
 // src/app/layout.tsx （Server Component）
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{
-          __html: `(function(){
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){
             var m = localStorage.getItem('hr_rag_theme') || 'system';
             var r = m === 'system'
               ? (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
@@ -155,10 +163,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             document.documentElement.classList.add(r);
             document.documentElement.setAttribute('data-theme', r);
           })()`,
-        }} />
+          }}
+        />
       </head>
       <body className="font-sans bg-bg-primary text-text-primary m-0">
-        <ThemeProvider><AuthProvider>{children}</AuthProvider></ThemeProvider>
+        <ThemeProvider>
+          <AuthProvider>{children}</AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
@@ -167,6 +178,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 **路由组（Route Group） `(authenticated)`：**
 `(authenticated)` 目录名带 `()` 表示它是**路由组**，不参与 URL 路径。
+
 - 它的 `layout.tsx` 只对该组内的页面生效（/chat, /documents, /profile, /evaluation）
 - 组外的 `/login` 不共享该布局（也不需要 Navbar 和 Sidebar）
 
@@ -184,7 +196,7 @@ documents/
 
 ```tsx
 // page.tsx（Server Component Wrapper）
-export const revalidate = 60;   // ← 只有 Server Component 可以导出
+export const revalidate = 60; // ← 只有 Server Component 可以导出
 import DocumentPage from './_client';
 export default DocumentPage;
 ```
@@ -261,18 +273,19 @@ Route (app)           Rendering
 
 ### 2.5 Server Components vs Client Components
 
-| | Server Component | Client Component |
-|--|-----------------|------------------|
-| 标记 | 无（默认） | `'use client'` |
-| 运行位置 | 服务端 | 浏览器 |
-| Hooks | ❌ | ✅ |
-| State | ❌ | ✅ |
-| Effect | ❌ | ✅ |
-| 事件监听 | ❌ | ✅ |
+|          | Server Component      | Client Component         |
+| -------- | --------------------- | ------------------------ |
+| 标记     | 无（默认）            | `'use client'`           |
+| 运行位置 | 服务端                | 浏览器                   |
+| Hooks    | ❌                    | ✅                       |
+| State    | ❌                    | ✅                       |
+| Effect   | ❌                    | ✅                       |
+| 事件监听 | ❌                    | ✅                       |
 | API 调用 | ✅ 直接在组件中 fetch | ✅ 通过 useEffect / 事件 |
-| 渲染性能 | 不影响 JS bundle | 发送 JS 到客户端 |
+| 渲染性能 | 不影响 JS bundle      | 发送 JS 到客户端         |
 
 **本项目划分策略：**
+
 - `layout.tsx`（根布局）→ Server Component
 - `page.tsx`（服务端 wrapper）→ Server Component
 - `_client.tsx`（业务逻辑）→ Client Component
@@ -297,14 +310,14 @@ export const config = {
 
 ### 2.7 关键迁移经验总结
 
-| 挑战 | 解决方法 | 项目文件 |
-|------|---------|---------|
-| 路由从集中式 → 文件系统 | App Router 自动路由匹配 | `src/app/**/page.tsx` |
-| Layout 共享 | Route Group `(authenticated)` + layout.tsx | `src/app/(authenticated)/layout.tsx` |
-| 状态共享（layout ↔ page） | ConversationProvider Context | `src/providers/ConversationProvider.tsx` |
-| `'use client'` 页面的路由配置 | Server Component Wrapper 模式 | `documents/page.tsx` + `_client.tsx` |
-| Hooks 必须在早于 early return | 将所有 hooks 移到组件顶部 | `(authenticated)/layout.tsx` |
-| 认证 vs 未认证页面 | Route Group + auth guard | `(authenticated)/layout.tsx` + auth guard |
+| 挑战                          | 解决方法                                   | 项目文件                                  |
+| ----------------------------- | ------------------------------------------ | ----------------------------------------- |
+| 路由从集中式 → 文件系统       | App Router 自动路由匹配                    | `src/app/**/page.tsx`                     |
+| Layout 共享                   | Route Group `(authenticated)` + layout.tsx | `src/app/(authenticated)/layout.tsx`      |
+| 状态共享（layout ↔ page）     | ConversationProvider Context               | `src/providers/ConversationProvider.tsx`  |
+| `'use client'` 页面的路由配置 | Server Component Wrapper 模式              | `documents/page.tsx` + `_client.tsx`      |
+| Hooks 必须在早于 early return | 将所有 hooks 移到组件顶部                  | `(authenticated)/layout.tsx`              |
+| 认证 vs 未认证页面            | Route Group + auth guard                   | `(authenticated)/layout.tsx` + auth guard |
 
 > **面试考点：** "App Router 中 Layout 和 Page 如何共享状态？如何在 `'use client'` 约束下使用 ISR？"
 
@@ -314,35 +327,35 @@ export const config = {
 
 ### 3.1 为什么迁移到 Tailwind？
 
-| 对比项 | CSS Modules | Tailwind CSS |
-|--------|------------|-------------|
-| 文件数 | 19 个 `.module.css` | 0 个独立 CSS 文件 |
-| 命名 | 哈希化 + JavaScript 对象 | 原子化 class |
-| 主题变量 | 手动管理 `var(--xxx)` | `tailwind.config.ts` 集中映射 |
-| 深色模式 | `[data-theme='dark']` 选择器 | `dark:` 前缀 + `class` 策略 |
-| 响应式 | `@media` 查询分散在各文件 | `sm:`、`md:`、`lg:` 前缀 |
-| 构建 | 需要 CSS Modules loader | PostCSS 插件处理 |
-| 组件复用 | `composes` / 重复类名 | `@apply` / 通用 utility |
+| 对比项   | CSS Modules                  | Tailwind CSS                  |
+| -------- | ---------------------------- | ----------------------------- |
+| 文件数   | 19 个 `.module.css`          | 0 个独立 CSS 文件             |
+| 命名     | 哈希化 + JavaScript 对象     | 原子化 class                  |
+| 主题变量 | 手动管理 `var(--xxx)`        | `tailwind.config.ts` 集中映射 |
+| 深色模式 | `[data-theme='dark']` 选择器 | `dark:` 前缀 + `class` 策略   |
+| 响应式   | `@media` 查询分散在各文件    | `sm:`、`md:`、`lg:` 前缀      |
+| 构建     | 需要 CSS Modules loader      | PostCSS 插件处理              |
+| 组件复用 | `composes` / 重复类名        | `@apply` / 通用 utility       |
 
 ### 3.2 Tailwind 配置与 CSS 变量集成
 
 ```ts
 // tailwind.config.ts
 export default {
-  darkMode: 'class',                    // ← 使用 class 控制深色模式
+  darkMode: 'class', // ← 使用 class 控制深色模式
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        'bg-primary': 'var(--bg-primary)',       // ← 映射到 CSS 变量
+        'bg-primary': 'var(--bg-primary)', // ← 映射到 CSS 变量
         'bg-secondary': 'var(--bg-secondary)',
         'text-primary': 'var(--text-primary)',
         'text-secondary': 'var(--text-secondary)',
-        'accent': 'var(--accent-color)',
+        accent: 'var(--accent-color)',
         'accent-hover': 'var(--accent-hover)',
-        'error': 'var(--error-color)',
-        'success': 'var(--success-color)',
-        'warning': 'var(--warning-color)',
+        error: 'var(--error-color)',
+        success: 'var(--success-color)',
+        warning: 'var(--warning-color)',
         'card-bg': 'var(--card-bg)',
         'skeleton-bg': 'var(--skeleton-bg)',
         'hover-bg': 'var(--hover-bg)',
@@ -358,6 +371,7 @@ export default {
 ### 3.3 深色模式集成
 
 **旧方案（CSS Modules）：**
+
 ```css
 [data-theme='dark'] .wrapper {
   background: #121212;
@@ -365,11 +379,13 @@ export default {
 ```
 
 **新方案（Tailwind + class 策略）：**
+
 ```tsx
 <div className="bg-bg-primary dark:bg-[#121212]">
 ```
 
 **本项目方案：** 通过 CSS 变量 + class 策略实现。
+
 - 主题切换时：`ThemeProvider` 给 `<html>` 添加 `dark` class
 - Tailwind 的 `dark:` 前缀自动识别 `.dark` class
 - CSS 变量在 `.dark` 选择器下切换值
@@ -379,6 +395,7 @@ export default {
 ### 3.4 从 CSS Modules 到 Tailwind 迁移示例
 
 **旧代码（CSS Modules）：**
+
 ```tsx
 import styles from './ChatMessage.module.css';
 
@@ -392,12 +409,27 @@ return (
 ```
 
 ```css
-.userRow { display: flex; justify-content: flex-end; margin-bottom: 16px; padding: 0 16px; }
-.userBubble { max-width: 70%; background: var(--user-message-bg); color: var(--user-message-text); border-radius: 16px 4px 16px 16px; padding: 12px 16px; }
-.messageText { margin: 0; line-height: 1.6; }
+.userRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+  padding: 0 16px;
+}
+.userBubble {
+  max-width: 70%;
+  background: var(--user-message-bg);
+  color: var(--user-message-text);
+  border-radius: 16px 4px 16px 16px;
+  padding: 12px 16px;
+}
+.messageText {
+  margin: 0;
+  line-height: 1.6;
+}
 ```
 
 **新代码（Tailwind）：**
+
 ```tsx
 return (
   <div className="flex justify-end mb-4 px-4">
@@ -411,22 +443,26 @@ return (
 ### 3.5 项目中常用的 Tailwind 模式
 
 **布局类：**
+
 ```tsx
 <div className="flex flex-col flex-1 h-screen overflow-hidden">
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 ```
 
 **卡片类：**
+
 ```tsx
 <div className="bg-card-bg border border-border-color rounded-xl shadow p-5">
 ```
 
 **按钮类：**
+
 ```tsx
 <button className="px-4 py-2 bg-accent text-white rounded-lg hover:bg-accent-hover disabled:opacity-50">
 ```
 
 **状态文本：**
+
 ```tsx
 <span className="text-success">余额充足</span>
 <span className="text-warning">即将用尽</span>
@@ -434,6 +470,7 @@ return (
 ```
 
 **自定义圆角 / 特殊值：**
+
 ```tsx
 <div className="rounded-[16px_4px_16px_16px]">  // 任意值语法
 <div className="shadow-[0_0_0_2px_var(--accent-color)]">
@@ -447,14 +484,14 @@ return (
 <div className="hidden sm:inline">  {/* 小屏隐藏 */}
 ```
 
-| 前缀 | 说明 |
-|------|------|
-| `sm:` | ≥ 640px |
-| `md:` | ≥ 768px |
-| `lg:` | ≥ 1024px |
-| `xl:` | ≥ 1280px |
-| `max-sm:` | < 640px |
-| `max-md:` | < 768px |
+| 前缀      | 说明     |
+| --------- | -------- |
+| `sm:`     | ≥ 640px  |
+| `md:`     | ≥ 768px  |
+| `lg:`     | ≥ 1024px |
+| `xl:`     | ≥ 1280px |
+| `max-sm:` | < 640px  |
+| `max-md:` | < 768px  |
 
 **项目文件：** 全部 18 个组件文件（`src/components/**/*.tsx`）
 
@@ -525,15 +562,15 @@ return (
 
 ### 4.3 核心文件一览
 
-| 文件 | 功能 | 相关技术 |
-|------|------|---------|
-| `src/app/layout.tsx` | 根布局 + Providers + 主题内联 script | Next.js Layout + React Context |
-| `src/app/(authenticated)/layout.tsx` | 认证布局 + auth guard | Next.js Layout + React Hooks + Tailwind |
-| `src/providers/ConversationProvider.tsx` | 对话状态共享 | React Context + hooks |
-| `src/providers/ThemeProvider.tsx` | 主题切换（class-based） | React Context + Tailwind darkMode |
-| `src/middleware.ts` | 路由守卫 | Next.js Middleware |
-| `src/lib/api-client.ts` | fetch 封装 | 原生 fetch API |
-| `src/components/*/*.tsx` | 18 个 Tailwind 组件 | React + Tailwind |
+| 文件                                     | 功能                                 | 相关技术                                |
+| ---------------------------------------- | ------------------------------------ | --------------------------------------- |
+| `src/app/layout.tsx`                     | 根布局 + Providers + 主题内联 script | Next.js Layout + React Context          |
+| `src/app/(authenticated)/layout.tsx`     | 认证布局 + auth guard                | Next.js Layout + React Hooks + Tailwind |
+| `src/providers/ConversationProvider.tsx` | 对话状态共享                         | React Context + hooks                   |
+| `src/providers/ThemeProvider.tsx`        | 主题切换（class-based）              | React Context + Tailwind darkMode       |
+| `src/middleware.ts`                      | 路由守卫                             | Next.js Middleware                      |
+| `src/lib/api-client.ts`                  | fetch 封装                           | 原生 fetch API                          |
+| `src/components/*/*.tsx`                 | 18 个 Tailwind 组件                  | React + Tailwind                        |
 
 ---
 
@@ -544,6 +581,7 @@ return (
 **Q1: React 19 相比 React 18 有哪些主要变化？项目从 18 升级到 19 需要做什么？**
 
 A: React 19 是**完全向后兼容**的升级。主要变化：
+
 - 新 `use()` Hook（可读取 Promise / Context）
 - Suspense 改进
 - Server Actions 内置支持
@@ -616,6 +654,7 @@ A: 在 `globals.css` 中定义 CSS 变量，在 `tailwind.config.ts` 的 `theme.
 **Q16: 从 Vite SPA 迁移到 Next.js App Router，最大的挑战是什么？**
 
 A: 三大挑战：
+
 1. **路由架构改变**：集中式 `react-router-dom` → 文件系统 App Router，需要重写所有路由逻辑
 2. **CSS 体系更换**：CSS Modules → Tailwind，18 个组件 + 5 个页面的样式全部重写
 3. **SSR 兼容性**：`localStorage` / `window` 在服务端不可用，需要 hydration 安全的模式
