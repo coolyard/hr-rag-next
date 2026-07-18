@@ -1,1 +1,0 @@
-{"version":3,"file":"conversation.module.js","sourceRoot":"","sources":["../../src/conversation/conversation.module.ts"],"names":[],"mappings":";;;;;;;;;AAAA,2CAAwC;AAExC,mFAA6E;AAE7E,uEAAmE;AAM5D,IAAM,kBAAkB,GAAxB,MAAM,kBAAkB;CAAG,CAAA;AAArB,gDAAkB;6BAAlB,kBAAkB;IAJ9B,IAAA,eAAM,EAAC;QACN,WAAW,EAAE,CAAC,gDAAsB,CAAC;QACrC,SAAS,EAAE,CAAC,qDAAwB,CAAC;KACtC,CAAC;GACW,kBAAkB,CAAG"}
